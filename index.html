@@ -992,6 +992,328 @@
     white-space: nowrap;
   }
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ================= CASTLE MAIN QUEST ================= */
+  .castle-scene-card {
+    background: linear-gradient(180deg, #1e293b 0%, #334155 55%, #f59e0b 140%);
+    border: 3px solid var(--border-dark);
+    box-shadow: var(--pixel-shadow-sm);
+    padding: 12px 10px 0 10px;
+    margin-bottom: 14px;
+    text-align: center;
+    color: #fef3c7;
+    position: relative;
+    overflow: hidden;
+  }
+  .castle-svg-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 6px;
+  }
+  @keyframes dragonFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
+  }
+  .dragon-anim {
+    animation: dragonFloat 1.2s steps(2, end) infinite;
+  }
+  .castle-map-wrapper {
+    position: relative;
+    padding: 8px 4px;
+    background-color: #f4ebd9;
+    background-image:
+      radial-gradient(#dfd1b8 1.5px, transparent 1.5px),
+      linear-gradient(180deg, #e0f2fe 0%, #fef3c7 22%, #f5efe6 60%, #e7decb 100%);
+    background-size: 16px 16px, 100% 100%;
+    border: 3px solid var(--border-dark);
+    padding: 12px 10px;
+  }
+  .castle-path-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 4px 0;
+    font-size: 12px;
+    font-weight: bold;
+    color: #78350f;
+  }
+  .castle-stairs {
+    width: 28px;
+    height: 18px;
+    background: repeating-linear-gradient(
+      0deg,
+      #78350f 0px,
+      #78350f 3px,
+      #d97706 3px,
+      #d97706 6px
+    );
+    border-left: 3px solid var(--border-dark);
+    border-right: 3px solid var(--border-dark);
+  }
+  .castle-floor {
+    background: #fffdf9;
+    border: 3px solid var(--border-dark);
+    box-shadow: var(--pixel-shadow-sm);
+    overflow: hidden;
+    position: relative;
+  }
+  .castle-floor.boss-floor {
+    border-color: #b91c1c;
+    background: linear-gradient(180deg, #fff1f2 0%, #fffbeb 100%);
+    box-shadow: 3px 3px 0 #991b1b;
+  }
+  .castle-floor.active-floor {
+    border-color: #d97706;
+    background: #fffbeb;
+    box-shadow: 3px 3px 0 #d97706;
+  }
+  .castle-floor.cleared-floor {
+    background: #f0fdf4;
+    border-color: #15803d;
+  }
+  .castle-battlements {
+    height: 6px;
+    background: repeating-linear-gradient(
+      90deg,
+      #3d2c1e 0px,
+      #3d2c1e 10px,
+      transparent 10px,
+      transparent 18px
+    );
+    opacity: 0.25;
+  }
+  .castle-floor-header {
+    padding: 10px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .castle-floor-header:active {
+    background: var(--bg-card-hover);
+  }
+  .floor-badge {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    background: var(--border-dark);
+    color: #fef3c7;
+    padding: 5px 7px;
+    border: 2px solid #d97706;
+    flex-shrink: 0;
+    text-align: center;
+  }
+  .boss-floor .floor-badge {
+    background: #991b1b;
+    border-color: #facc15;
+    color: #fef08a;
+  }
+  .cleared-floor .floor-badge {
+    background: #15803d;
+    border-color: #86efac;
+  }
+  .floor-landmark-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--avatar-bg);
+    border: 2px solid var(--border-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .floor-title-wrap {
+    flex: 1;
+    min-width: 0;
+  }
+  .floor-date-row {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--accent-gold);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .floor-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--text-main);
+  }
+  .floor-status-pill {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .pill-clear { background: #dcfce7; color: #15803d; border-color: #16a34a; }
+  .pill-here  { background: #fef3c7; color: #b45309; border-color: #d97706; }
+  .pill-boss  { background: #fee2e2; color: #b91c1c; border-color: #dc2626; }
+  .pill-lock  { background: #e5dccb; color: #5c4d3c; border-color: #9c8c78; }
+  .castle-floor-body {
+    display: none;
+    padding: 12px;
+    border-top: 2px dashed var(--border-dim);
+    background: #fffdf9;
+  }
+  .castle-floor.expanded .castle-floor-body {
+    display: block;
+  }
+  .quest-node {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 10px;
+    background: var(--bg-card);
+    border: 2px solid var(--border-dim);
+    margin-bottom: 8px;
+  }
+  .quest-node-step {
+    background: #f59e0b;
+    color: #1f160d;
+    border: 2px solid var(--border-dark);
+    font-weight: bold;
+    font-size: 12px;
+    padding: 2px 6px;
+    flex-shrink: 0;
+  }
+  .quest-node-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .quest-node-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--text-main);
+  }
+  .quest-node-note {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .castle-gate-base {
+    background: linear-gradient(180deg, #d6c7b2 0%, #b5a38d 100%);
+    border: 3px solid var(--border-dark);
+    box-shadow: var(--pixel-shadow-sm);
+    padding: 10px 12px;
+    text-align: center;
+    font-weight: bold;
+    color: var(--text-main);
+    margin-top: 6px;
+  }
+
+  /* ================= GUILD VAULT (EXPENSE TRACKER) ================= */
+  .vault-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .vault-stat-box {
+    background: var(--bg-card);
+    border: 2px solid var(--border-dark);
+    padding: 10px;
+    text-align: center;
+  }
+  .vault-stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: bold;
+  }
+  .vault-stat-val {
+    font-size: 19px;
+    font-weight: bold;
+    color: var(--text-main);
+    margin-top: 2px;
+  }
+  .vault-form-box {
+    background: var(--bg-card);
+    border: 2px solid var(--border-dark);
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .vault-form-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .vault-input-sm {
+    background: #fff;
+    border: 2px solid var(--border-dark);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 15px;
+    padding: 7px 9px;
+    outline: none;
+  }
+  .vault-input-sm:focus {
+    border-color: #d97706;
+    background: #fffbeb;
+  }
+  .split-member-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .split-chip {
+    background: #fff;
+    border: 2px solid var(--border-dim);
+    padding: 4px 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+  }
+  .split-chip.selected {
+    background: var(--accent-gold-bg);
+    border-color: var(--border-dark);
+    color: #92400e;
+  }
+  .expense-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-dim);
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .settlement-box {
+    background: #f0fdf4;
+    border: 2px solid #16a34a;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .settlement-line {
+    font-size: 14px;
+    padding: 4px 0;
+    border-bottom: 1px dashed #86efac;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .settlement-line:last-child {
+    border-bottom: none;
+  }
+  .sync-bar {
+    background: #eff6ff;
+    border: 2px solid #93c5fd;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
 </style>
 </head>
 <body>
@@ -1176,16 +1498,40 @@
         <div class="rpg-box" style="padding: 14px;">
           <h3 class="menu-section-title"><span>📜</span> 冒險指令選單（COMMAND）</h3>
           <div class="menu-grid">
+            <button class="menu-btn ready" onclick="openModal('quest-modal')">
+              <div class="menu-btn-top"><span class="menu-icon">🏰</span><span class="tag-ready">BETA</span></div>
+              <span class="menu-title">主線任務</span>
+              <span class="menu-desc">天空城堡攀登戰・決戰塔頂火龍</span>
+            </button>
+
             <button class="menu-btn ready" onclick="openModal('guild-modal')">
               <div class="menu-btn-top"><span class="menu-icon">🛡️</span><span class="tag-ready">OPEN</span></div>
               <span class="menu-title">冒險者公會</span>
               <span class="menu-desc">查看全員班機與集合動向 (7人)</span>
             </button>
 
+            <button class="menu-btn wip" onclick="openWip('地圖圖鑑（景點與美食介紹）')">
+              <div class="menu-btn-top"><span class="menu-icon">📖</span><span class="tag-wip">LOCKED</span></div>
+              <span class="menu-title">地圖圖鑑</span>
+              <span class="menu-desc">必吃美食、環球影城與景點攻略</span>
+            </button>
+
             <button class="menu-btn ready" onclick="openModal('base-modal')">
               <div class="menu-btn-top"><span class="menu-icon">🏠</span><span class="tag-ready">OPEN</span></div>
               <span class="menu-title">基地情報</span>
               <span class="menu-desc">天下茶屋民宿地址、導航與入住指南</span>
+            </button>
+
+            <button class="menu-btn ready" onclick="openModal('items-modal')">
+              <div class="menu-btn-top"><span class="menu-icon">🎒</span><span class="tag-ready">OPEN</span></div>
+              <span class="menu-title">道具清單</span>
+              <span class="menu-desc">行前行李檢查＆關西必買推薦圖鑑</span>
+            </button>
+
+            <button class="menu-btn ready" onclick="openModal('vault-modal')">
+              <div class="menu-btn-top"><span class="menu-icon">⚖️</span><span class="tag-ready">OPEN</span></div>
+              <span class="menu-title">公會金庫</span>
+              <span class="menu-desc">公帳雲端分帳＆個人私帳記帳本</span>
             </button>
 
             <button class="menu-btn ready" onclick="openModal('currency-modal')">
@@ -1198,30 +1544,6 @@
               <div class="menu-btn-top"><span class="menu-icon">🔮</span><span class="tag-ready">TOOL</span></div>
               <span class="menu-title">翻譯蒟蒻</span>
               <span class="menu-desc">一鍵拍照翻譯＆日文手指會話卡</span>
-            </button>
-
-            <button class="menu-btn wip" onclick="openWip('主線任務（每日行程表）')">
-              <div class="menu-btn-top"><span class="menu-icon">🗺️</span><span class="tag-wip">LOCKED</span></div>
-              <span class="menu-title">主線任務</span>
-              <span class="menu-desc">7天6夜每日行程與路線規劃</span>
-            </button>
-
-            <button class="menu-btn wip" onclick="openWip('地圖圖鑑（景點與美食介紹）')">
-              <div class="menu-btn-top"><span class="menu-icon">📖</span><span class="tag-wip">LOCKED</span></div>
-              <span class="menu-title">地圖圖鑑</span>
-              <span class="menu-desc">必吃美食、環球影城與景點攻略</span>
-            </button>
-
-            <button class="menu-btn ready" onclick="openModal('items-modal')">
-              <div class="menu-btn-top"><span class="menu-icon">🎒</span><span class="tag-ready">OPEN</span></div>
-              <span class="menu-title">道具清單</span>
-              <span class="menu-desc">行前行李檢查＆關西必買推薦圖鑑</span>
-            </button>
-
-            <button class="menu-btn wip" onclick="openWip('公會金庫（公費與分帳紀錄）')">
-              <div class="menu-btn-top"><span class="menu-icon">⚖️</span><span class="tag-wip">LOCKED</span></div>
-              <span class="menu-title">公會金庫</span>
-              <span class="menu-desc">住宿車資與共同花費分帳系統</span>
             </button>
           </div>
         </div>
@@ -1446,6 +1768,226 @@
           <button class="filter-chip" onclick="filterShop('purchased', this)">✅ 已購入戰利品</button>
         </div>
         <div id="shop-list-container"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ================= MAIN QUEST CASTLE MODAL ================= -->
+<div class="modal-overlay" id="quest-modal" onclick="closeOnBackdrop(event, 'quest-modal')">
+  <div class="modal-window">
+    <div class="modal-header">
+      <h3><span>🏰</span> 主線任務：關西天空城堡 (BETA)</h3>
+      <button class="close-btn" onclick="closeModal('quest-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <div class="castle-scene-card">
+        <div class="en-pixel" style="font-size: 10px; color: #facc15; margin-bottom: 2px;">CASTLE QUEST • 1F TO 7F DRAGON TOWER</div>
+        <div style="font-size: 15px; font-weight: bold;">由 1F 城門出發，依序闖關至 7F 塔頂決戰火龍！</div>
+        <div class="castle-svg-wrap">
+          <svg class="pixel-svg" width="280" height="126" viewBox="0 0 140 63">
+            <!-- Stars & Clouds -->
+            <rect x="12" y="8" width="2" height="2" fill="#fef08a"/>
+            <rect x="124" y="10" width="2" height="2" fill="#fef08a"/>
+            <rect x="26" y="16" width="2" height="2" fill="#fde047"/>
+            <rect x="10" y="24" width="18" height="4" fill="#e2e8f0" opacity="0.7"/>
+            <rect x="14" y="21" width="10" height="3" fill="#f8fafc" opacity="0.8"/>
+            <rect x="110" y="20" width="20" height="4" fill="#e2e8f0" opacity="0.7"/>
+            <rect x="114" y="17" width="12" height="3" fill="#f8fafc" opacity="0.8"/>
+
+            <!-- Red Dragon at Top Spire (7F Boss) -->
+            <g class="dragon-anim">
+              <!-- Wings -->
+              <polygon points="56,14 44,6 52,18" fill="#ef4444"/>
+              <polygon points="78,14 90,6 82,18" fill="#ef4444"/>
+              <!-- Body & Tail -->
+              <rect x="61" y="12" width="12" height="9" fill="#dc2626"/>
+              <rect x="63" y="14" width="8" height="5" fill="#facc15"/>
+              <rect x="73" y="17" width="6" height="3" fill="#dc2626"/>
+              <!-- Head & Horns -->
+              <rect x="55" y="9" width="8" height="6" fill="#dc2626"/>
+              <rect x="57" y="6" width="2" height="3" fill="#fef08a"/>
+              <rect x="61" y="6" width="2" height="3" fill="#fef08a"/>
+              <rect x="57" y="11" width="2" height="2" fill="#fef08a"/>
+              <!-- Fire Breath -->
+              <rect x="46" y="12" width="8" height="3" fill="#f97316"/>
+              <rect x="41" y="11" width="5" height="4" fill="#facc15"/>
+            </g>
+
+            <!-- Castle Top Spire (7F) -->
+            <polygon points="54,24 67,19 80,24" fill="#991b1b"/>
+            <rect x="55" y="24" width="24" height="10" fill="#cbd5e1"/>
+            <rect x="65" y="26" width="4" height="5" fill="#fef08a"/>
+
+            <!-- Middle Castle Keep (4F-6F) -->
+            <rect x="42" y="34" width="50" height="13" fill="#94a3b8"/>
+            <rect x="42" y="31" width="4" height="3" fill="#94a3b8"/>
+            <rect x="50" y="31" width="4" height="3" fill="#94a3b8"/>
+            <rect x="80" y="31" width="4" height="3" fill="#94a3b8"/>
+            <rect x="88" y="31" width="4" height="3" fill="#94a3b8"/>
+            <rect x="48" y="37" width="4" height="5" fill="#fef08a"/>
+            <rect x="65" y="37" width="4" height="5" fill="#fef08a"/>
+            <rect x="82" y="37" width="4" height="5" fill="#fef08a"/>
+
+            <!-- Lower Castle Wall & Gate (1F-3F) -->
+            <rect x="28" y="47" width="78" height="14" fill="#64748b"/>
+            <rect x="28" y="44" width="5" height="3" fill="#64748b"/>
+            <rect x="37" y="44" width="5" height="3" fill="#64748b"/>
+            <rect x="92" y="44" width="5" height="3" fill="#64748b"/>
+            <rect x="101" y="44" width="5" height="3" fill="#64748b"/>
+            <!-- Main Arch Gate -->
+            <rect x="61" y="51" width="12" height="10" fill="#451a03"/>
+            <rect x="63" y="49" width="8" height="2" fill="#451a03"/>
+            <!-- Torches -->
+            <rect x="56" y="53" width="2" height="4" fill="#78350f"/>
+            <rect x="56" y="51" width="2" height="2" fill="#f97316"/>
+            <rect x="76" y="53" width="2" height="4" fill="#78350f"/>
+            <rect x="76" y="51" width="2" height="2" fill="#f97316"/>
+            <!-- Ground Grass -->
+            <rect x="0" y="60" width="140" height="3" fill="#15803d"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="castle-map-wrapper">
+        <div class="castle-gate-base" style="margin-top:0; margin-bottom:6px;">
+          ⛩️ 城堡正門入口：關西國際機場＆天下茶屋基地（START!）
+        </div>
+        <div class="castle-path-row">
+          <div class="castle-stairs"></div>
+          <span>▼ 勇者集結入城階梯（1F → 7F）</span>
+        </div>
+
+        <div id="dungeon-tower-container"></div>
+
+        <div style="text-align:center; font-size:12px; font-weight:bold; color:#991b1b; margin-top:8px;">
+          🐉 終點：塔頂魔王殿堂（7F 決戰火龍凱旋歸國）
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= GUILD VAULT (EXPENSE) MODAL ================= -->
+<div class="modal-overlay" id="vault-modal" onclick="closeOnBackdrop(event, 'vault-modal')">
+  <div class="modal-window">
+    <div class="modal-header">
+      <h3><span>⚖️</span> 公會金庫（公費＆私帳）</h3>
+      <button class="close-btn" onclick="closeModal('vault-modal')">X</button>
+    </div>
+    <div class="modal-body">
+      <div class="items-main-tabs">
+        <button class="items-tab-btn active" id="vtab-btn-public" onclick="switchVaultTab('public')">🏰 公會公帳 (雲端同步)</button>
+        <button class="items-tab-btn" id="vtab-btn-private" onclick="switchVaultTab('private')">👛 個人私帳 (僅本機)</button>
+      </div>
+
+      <!-- TAB 1: PUBLIC GUILD LEDGER -->
+      <div id="vault-panel-public">
+        <div class="sync-bar">
+          <span id="vault-sync-status">🟡 尚未設定雲端網址（目前暫存本機）</span>
+          <div style="display:flex; gap:6px;">
+            <button class="px-btn px-btn-sm" onclick="syncPublicExpenses(true)" style="padding:3px 8px; font-size:12px;">🔄 同步</button>
+            <button class="px-btn px-btn-sm" onclick="toggleGasConfig()" style="padding:3px 8px; font-size:12px;">⚙️ 雲端設定</button>
+          </div>
+        </div>
+
+        <div id="gas-config-box" style="display:none; background:#fffbeb; border:2px solid #d97706; padding:10px; margin-bottom:12px;">
+          <div style="font-size:13px; font-weight:bold; color:#92400e; margin-bottom:4px;">🔗 Google Apps Script 同步網址</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">貼上部署完成的 `/exec` 網址後，全團 7 支手機即可在網頁內無感同步公帳：</div>
+          <div style="display:flex; gap:6px;">
+            <input type="url" class="vault-input-sm" id="gas-url-input" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1; font-size:13px;">
+            <button class="px-btn px-btn-gold px-btn-sm" onclick="saveGasUrl()">儲存</button>
+          </div>
+        </div>
+
+        <div class="vault-summary-grid">
+          <div class="vault-stat-box">
+            <div class="vault-stat-label">💰 公帳總支出 (折合台幣)</div>
+            <div class="vault-stat-val" id="pub-total-twd">NT$ 0</div>
+          </div>
+          <div class="vault-stat-box">
+            <div class="vault-stat-label">👤 你的淨收支狀態</div>
+            <div class="vault-stat-val" id="pub-my-net">NT$ 0</div>
+          </div>
+        </div>
+
+        <!-- Add Public Expense Form -->
+        <div class="vault-form-box">
+          <div style="font-size:14px; font-weight:bold; color:var(--accent-gold); margin-bottom:8px;">➕ 新增公會共同支出</div>
+          <div class="vault-form-row">
+            <input type="text" class="vault-input-sm" id="pub-title" placeholder="項目名稱（如：天下茶屋民宿、燒肉晚餐）" style="flex:1; min-width:160px;">
+          </div>
+          <div class="vault-form-row">
+            <select class="vault-input-sm" id="pub-currency">
+              <option value="JPY">🇯🇵 日圓 (JPY)</option>
+              <option value="TWD">🇹🇼 台幣 (TWD)</option>
+            </select>
+            <input type="number" inputmode="decimal" class="vault-input-sm" id="pub-amount" placeholder="金額" style="width:120px;">
+            <select class="vault-input-sm" id="pub-payer" style="flex:1; min-width:110px;"></select>
+          </div>
+          <div style="margin-bottom:8px;">
+            <div style="font-size:12px; font-weight:bold; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center;">
+              <span>👥 分攤成員（點擊切換）：</span>
+              <button type="button" class="px-btn px-btn-sm" onclick="selectAllSplitMembers()" style="padding:1px 6px; font-size:11px;">全選 7 人</button>
+            </div>
+            <div class="split-member-chips" id="pub-split-chips"></div>
+          </div>
+          <button class="px-btn px-btn-gold px-btn-sm" onclick="addPublicExpense()" style="width:100%;">💾 記錄這筆公帳</button>
+        </div>
+
+        <!-- Settlement Calculation -->
+        <div class="settlement-box">
+          <div style="font-size:14px; font-weight:bold; color:var(--accent-green); margin-bottom:6px;">🧮 公會自動拆帳結算（依目前匯率換算台幣）</div>
+          <div id="pub-settlement-list"></div>
+        </div>
+
+        <div style="font-size:14px; font-weight:bold; color:var(--accent-gold); margin-bottom:8px;">📜 公帳支出明細</div>
+        <div id="pub-expense-list"></div>
+      </div>
+
+      <!-- TAB 2: PRIVATE PERSONAL LEDGER -->
+      <div id="vault-panel-private" style="display:none;">
+        <div style="background:#fef2f2; border:2px solid #fca5a5; color:#991b1b; padding:8px 10px; font-size:12px; margin-bottom:12px; font-weight:bold;">
+          🔒 隱私保護中：此區資料僅儲存在你目前這支手機瀏覽器中，不會上傳雲端，其他團員完全看不到！
+        </div>
+
+        <div class="vault-summary-grid">
+          <div class="vault-stat-box">
+            <div class="vault-stat-label">🇯🇵 個人日圓累計</div>
+            <div class="vault-stat-val" id="priv-total-jpy">¥ 0</div>
+          </div>
+          <div class="vault-stat-box">
+            <div class="vault-stat-label">🇹🇼 個人總花費 (折合台幣)</div>
+            <div class="vault-stat-val" id="priv-total-twd">NT$ 0</div>
+          </div>
+        </div>
+
+        <div class="vault-form-box">
+          <div style="font-size:14px; font-weight:bold; color:var(--accent-gold); margin-bottom:8px;">➕ 記錄我的個人花費</div>
+          <div class="vault-form-row">
+            <select class="vault-input-sm" id="priv-cat">
+              <option value="🛍️ 購物戰利品">🛍️ 購物戰利品</option>
+              <option value="🍜 個人飲食">🍜 個人飲食</option>
+              <option value="💊 藥妝美妝">💊 藥妝美妝</option>
+              <option value="🎮 扭蛋娛樂">🎮 扭蛋娛樂</option>
+              <option value="🚃 個人交通">🚃 個人交通</option>
+              <option value="📦 其他">📦 其他</option>
+            </select>
+            <input type="text" class="vault-input-sm" id="priv-title" placeholder="買了什麼？（如：藥妝、扭蛋）" style="flex:1; min-width:140px;">
+          </div>
+          <div class="vault-form-row">
+            <select class="vault-input-sm" id="priv-currency">
+              <option value="JPY">🇯🇵 日圓 (JPY)</option>
+              <option value="TWD">🇹🇼 台幣 (TWD)</option>
+            </select>
+            <input type="number" inputmode="decimal" class="vault-input-sm" id="priv-amount" placeholder="金額" style="flex:1;">
+            <button class="px-btn px-btn-gold px-btn-sm" onclick="addPrivateExpense()">記錄</button>
+          </div>
+        </div>
+
+        <div style="font-size:14px; font-weight:bold; color:var(--accent-gold); margin-bottom:8px;">📒 個人私帳明細</div>
+        <div id="priv-expense-list"></div>
       </div>
     </div>
   </div>
@@ -1987,6 +2529,8 @@ function loadSavedPlayerId() {
 function selectPlayer(id) {
   savePlayerId(id);
   renderLobby(id);
+  initVaultFormMembers();
+  renderPublicVault();
   document.getElementById('select-screen').style.display = 'none';
   document.getElementById('lobby-screen').style.display = 'block';
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2213,6 +2757,555 @@ function showToast(msg) {
   setTimeout(function() { toast.classList.remove('show'); }, 2000);
 }
 
+
+// ================= MAIN QUEST: CASTLE CLIMB DATA (BETA) =================
+var DUNGEON_FLOORS = [
+  {
+    floor: '1F',
+    isBoss: false,
+    dayLabel: 'DAY 1 • 02/18 (四) • 起點',
+    title: '🛡️ 城堡大廳：三路勇者大集結',
+    theme: '大阪直飛團 / 東京先行團 / 神戶先行團 基地會合！',
+    iconSvg: '<svg class="pixel-svg" width="32" height="32" viewBox="0 0 16 16"><path d="M3,2 H13 V8 C13,12 8,14 8,14 C8,14 3,12 3,8 Z" fill="#2563eb"/><rect x="7" y="4" width="2" height="7" fill="#facc15"/><rect x="5" y="6" width="6" height="2" fill="#facc15"/></svg>',
+    events: [
+      { step: '01', name: '抵達關西機場 (KIX)', note: '關西冒險團集結!前往天下茶屋!!!', mapQuery: '關西國際機場' },
+      { step: '02', name: 'Airbnb 基地集合', note: '全員 7 人於「大阪柚子·家（天下茶屋3丁目19-4）」會合放行李', mapQuery: '3-chome-19-4 Tengachaya, Nishinari Ward, Osaka' },
+      { step: '03', name: '心齋橋（集結吃晚餐）', note: '慶祝全團成功會合！道頓堀 / 心齋橋首頓大阪晚餐', mapQuery: '心齋橋 大阪' }
+    ]
+  },
+  {
+    floor: '2F',
+    isBoss: false,
+    dayLabel: 'DAY 2 • 02/19 (五)',
+    title: '⭐ 奇幻遊樂競技場：環球影城全天戰',
+    theme: '超級任天堂世界・哈利波特魔法世界全天制霸',
+    iconSvg: '<svg class="pixel-svg" width="32" height="32" viewBox="0 0 16 16"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6" fill="#facc15"/><rect x="6" y="6" width="1" height="2" fill="#111827"/><rect x="9" y="6" width="1" height="2" fill="#111827"/></svg>',
+    events: [
+      { step: '01', name: '日本環球影城 (USJ)', note: '全天挑戰！記得提前抽瑪利歐園區整理券、買星星爆米花桶', mapQuery: '日本環球影城' }
+    ]
+  },
+  {
+    floor: '3F',
+    isBoss: false,
+    dayLabel: 'DAY 3 • 02/20 (六)',
+    title: '🎎 勝運達摩神殿與星夜歌舞廳',
+    theme: '勝尾寺祈求必勝達摩 → 梅田百貨掃貨 → 夜晚華麗歌舞秀',
+    iconSvg: '<svg class="pixel-svg" width="32" height="32" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#dc2626"/><rect x="5" y="4" width="6" height="4" fill="#fed7aa"/><rect x="5" y="5" width="2" height="2" fill="#111827"/><rect x="9" y="5" width="2" height="2" fill="#111827"/><rect x="6" y="10" width="4" height="2" fill="#facc15"/></svg>',
+    events: [
+      { step: '01', name: '勝尾寺', note: '滿山遍野超萌勝利達摩不倒翁，求達摩籤詩與御守', mapQuery: '勝尾寺 箕面' },
+      { step: '02', name: '梅田 Shopping', note: '阪急百貨、LUCUA、GRAND FRONT OSAKA 精品與伴手禮', mapQuery: '梅田 大阪' },
+      { step: '03', name: '大阪 Burlesque Osaka', note: '夜晚華麗歌舞表演秀體驗（記得提前確認預約場次！）', mapQuery: 'Burlesque Osaka' }
+    ]
+  },
+  {
+    floor: '4F',
+    isBoss: false,
+    dayLabel: 'DAY 4 • 02/21 (日)',
+    title: '🛍️ 黃金商業街與海鮮寶庫',
+    theme: '黑門＆木津市場大啖海鮮 → 難波、心齋橋、橘子街掃貨',
+    iconSvg: '<svg class="pixel-svg" width="32" height="32" viewBox="0 0 16 16"><rect x="3" y="5" width="10" height="8" fill="#f59e0b"/><rect x="5" y="3" width="6" height="2" fill="#78350f"/><rect x="6" y="7" width="4" height="3" fill="#fef08a"/></svg>',
+    events: [
+      { step: '01', name: '黑門市場', note: '大阪人的廚房：現烤和牛、干貝、海膽與生魚片', mapQuery: '黑門市場 大阪' },
+      { step: '02', name: '木津市場', note: '在地批發市場挖寶、新鮮水產與超值食堂', mapQuery: '大阪木津卸売市場' },
+      { step: '03', name: '難波', note: '難波商圈、高島屋與千日前道具屋筋逛街', mapQuery: '難波 大阪' },
+      { step: '04', name: '心齋橋', note: '藥妝店大採購、固力果跑跑人看板合照', mapQuery: '心齋橋 大阪' },
+      { step: '05', name: '橘子街 (Orange Street)', note: '堀江潮牌服飾、選物店與質感咖啡廳巡禮', mapQuery: '南堀江 オレンジストリート' }
+    ]
+  },
+  {
+    floor: '5F',
+    isBoss: false,
+    dayLabel: 'DAY 5 • 02/22 (一)',
+    title: '⛩️ 朱紅千鳥居空中庭園：古都京都',
+    theme: '錦市場美食補給 → 伏見稻荷大社 → 清水寺二三年坂',
+    iconSvg: '<svg class="pixel-svg" width="32" height="32" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="2" fill="#dc2626"/><rect x="3" y="6" width="10" height="1" fill="#dc2626"/><rect x="4" y="5" width="2" height="9" fill="#b91c1c"/><rect x="10" y="5" width="2" height="9" fill="#b91c1c"/></svg>',
+    events: [
+      { step: '01', name: '京都錦市場', note: '「京都的廚房」邊走邊吃玉子燒、海鮮串與抹茶甜點', mapQuery: '錦市場 京都' },
+      { step: '02', name: '伏見稻荷大社', note: '震撼千本鳥居長廊打卡、狐狸繪馬祈福', mapQuery: '伏見稻荷大社' },
+      { step: '03', name: '清水寺', note: '懸空清水舞台遠眺京都市景、音羽之瀧祈願', mapQuery: '清水寺 京都' },
+      { step: '04', name: '二年坂', note: '古色古香石板坡道、特色町家伴手禮小店', mapQuery: '二年坂 京都' },
+      { step: '05', name: '三年坂（產寧坂）', note: '京都最具代表性傳統建築街道散步', mapQuery: '三年坂 京都' }
+    ]
+  },
+  {
+    floor: '6F',
+    isBoss: false,
+    dayLabel: 'DAY 6 • 02/23 (二)',
+    title: '🗼 雲端瞭望迴廊：通天閣與四天王寺',
+    theme: '天王寺歷史古剎巡禮・新世界炸串補充體力',
+    iconSvg: '<svg class="pixel-svg" width="32" height="32" viewBox="0 0 16 16"><rect x="7" y="1" width="2" height="3" fill="#dc2626"/><rect x="5" y="4" width="6" height="4" fill="#2563eb"/><rect x="4" y="8" width="8" height="6" fill="#94a3b8"/><rect x="6" y="10" width="4" height="4" fill="#fef08a"/></svg>',
+    events: [
+      { step: '01', name: '通天閣', note: '新世界地標展望台、體驗巨大溜滑梯與比利肯福神', mapQuery: '通天閣 大阪' },
+      { step: '02', name: '四天王寺', note: '日本最古老官寺之一，漫步中心伽藍與庭園', mapQuery: '四天王寺 大阪' }
+    ]
+  },
+  {
+    floor: '7F',
+    isBoss: true,
+    dayLabel: 'DAY 7 • 02/24 (三) • BOSS 關卡',
+    title: '🐉 塔頂龍王殿堂：決戰火龍＆凱旋歸國',
+    theme: '討伐最終火龍 BOSS → 南海電鐵直達關西機場滿載歸國！',
+    iconSvg: '<svg class="pixel-svg" width="32" height="32" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" fill="#dc2626"/><rect x="3" y="2" width="2" height="3" fill="#facc15"/><rect x="11" y="2" width="2" height="3" fill="#facc15"/><rect x="5" y="6" width="2" height="2" fill="#fef08a"/><rect x="9" y="6" width="2" height="2" fill="#fef08a"/><rect x="5" y="10" width="6" height="2" fill="#f97316"/></svg>',
+    events: [
+      { step: 'BOSS', name: '回家 - 關西國際機場 (KIX)', note: '成功打敗關西火龍！整理戰利品、檢查護照與免稅品，搭乘星宇 JX823 (14:00) 凱旋返回台灣！', mapQuery: '關西國際機場' }
+    ]
+  }
+];
+
+var dungeonClearedMap = {};
+var expandedFloorId = '1F';
+
+function loadDungeonState() {
+  try {
+    var saved = localStorage.getItem('kansai2027_castle_cleared');
+    if (saved) dungeonClearedMap = JSON.parse(saved) || {};
+  } catch (e) {}
+}
+
+function saveDungeonState() {
+  try {
+    localStorage.setItem('kansai2027_castle_cleared', JSON.stringify(dungeonClearedMap));
+  } catch (e) {}
+}
+
+function toggleFloorExpand(floorId) {
+  expandedFloorId = (expandedFloorId === floorId) ? null : floorId;
+  renderDungeonTower();
+}
+
+function toggleFloorCleared(floorId) {
+  dungeonClearedMap[floorId] = !dungeonClearedMap[floorId];
+  saveDungeonState();
+  renderDungeonTower();
+  if (floorId === '7F' && dungeonClearedMap[floorId]) {
+    showToast('🎉 恭喜討伐塔頂火龍！關西大冒險全破關！');
+  } else {
+    showToast(dungeonClearedMap[floorId] ? '🏆 ' + floorId + ' 樓層攻略完成 (CLEAR)！' : '已取消 ' + floorId + ' 通關標記');
+  }
+}
+
+function renderDungeonTower() {
+  var container = document.getElementById('dungeon-tower-container');
+  if (!container) return;
+  container.innerHTML = '';
+
+  // Find current active floor (lowest floor not yet cleared, progressing from 1F to 7F)
+  var activeFloor = '7F';
+  for (var i = 0; i < DUNGEON_FLOORS.length; i++) {
+    if (!dungeonClearedMap[DUNGEON_FLOORS[i].floor]) {
+      activeFloor = DUNGEON_FLOORS[i].floor;
+      break;
+    }
+  }
+
+  DUNGEON_FLOORS.forEach(function(f, idx) {
+    var isCleared = !!dungeonClearedMap[f.floor];
+    var isActive = (!isCleared && f.floor === activeFloor);
+    var isExpanded = (expandedFloorId === f.floor);
+
+    var pillHtml = '';
+    if (isCleared) {
+      pillHtml = '<span class="floor-status-pill pill-clear">✓ CLEAR</span>';
+    } else if (f.isBoss) {
+      pillHtml = '<span class="floor-status-pill pill-boss">🔥 BOSS 決戰</span>';
+    } else if (isActive) {
+      pillHtml = '<span class="floor-status-pill pill-here">⚔️ 勇者所在層</span>';
+    } else {
+      pillHtml = '<span class="floor-status-pill pill-lock">待攀登</span>';
+    }
+
+    var eventsHtml = f.events.map(function(ev) {
+      var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ev.mapQuery || ev.name);
+      return '<div class="quest-node">' +
+        '<span class="quest-node-step">' + (ev.step === 'BOSS' ? '🐉 BOSS' : 'STAGE ' + ev.step) + '</span>' +
+        '<div class="quest-node-info">' +
+          '<div class="quest-node-title">' + ev.name + '</div>' +
+          '<div class="quest-node-note">' + ev.note + '</div>' +
+        '</div>' +
+        '<a class="px-btn px-btn-blue px-btn-sm" href="' + mapUrl + '" target="_blank" rel="noopener" style="padding:3px 7px; font-size:12px; flex-shrink:0;">📍 導航</a>' +
+      '</div>';
+    }).join('');
+
+    var floorDiv = document.createElement('div');
+    floorDiv.className = 'castle-floor' +
+      (f.isBoss ? ' boss-floor' : '') +
+      (isCleared ? ' cleared-floor' : '') +
+      (isActive ? ' active-floor' : '') +
+      (isExpanded ? ' expanded' : '');
+
+    floorDiv.innerHTML =
+      '<div class="castle-battlements"></div>' +
+      '<div class="castle-floor-header" onclick="toggleFloorExpand(\'' + f.floor + '\')">' +
+        '<span class="floor-badge">' + f.floor + '</span>' +
+        '<div class="floor-landmark-icon">' + f.iconSvg + '</div>' +
+        '<div class="floor-title-wrap">' +
+          '<div class="floor-date-row">' +
+            '<span>' + f.dayLabel + '</span>' +
+            pillHtml +
+          '</div>' +
+          '<div class="floor-name">' + f.title + '</div>' +
+        '</div>' +
+        '<span style="font-size:14px; font-weight:bold; color:var(--text-muted);">' + (isExpanded ? '▲' : '▼') + '</span>' +
+      '</div>' +
+      '<div class="castle-floor-body">' +
+        '<div style="font-size:13px; color:var(--accent-gold); font-weight:bold; margin-bottom:10px;">🧭 本層攻略：' + f.theme + '</div>' +
+        eventsHtml +
+        '<div style="text-align:right; margin-top:8px;">' +
+          '<button class="px-btn ' + (isCleared ? '' : 'px-btn-gold') + ' px-btn-sm" onclick="toggleFloorCleared(\'' + f.floor + '\')">' +
+            (isCleared ? '↺ 取消通關標記' : (f.isBoss ? '⚔️ 討伐火龍完成 (CLEAR!)' : '🏆 標記本層通關 (CLEAR)')) +
+          '</button>' +
+        '</div>' +
+      '</div>';
+
+    container.appendChild(floorDiv);
+
+    if (idx < DUNGEON_FLOORS.length - 1) {
+      var pathRow = document.createElement('div');
+      pathRow.className = 'castle-path-row';
+      pathRow.innerHTML = '<div class="castle-stairs"></div><span>▼ 前往下一層關卡</span>';
+      container.appendChild(pathRow);
+    }
+  });
+}
+
+// ================= GUILD VAULT (PUBLIC & PRIVATE EXPENSE) =================
+var publicExpenses = [];
+var privateExpenses = [];
+var gasWebAppUrl = '';
+var selectedSplitIds = ['junyan', 'bojie', 'yunzhu', 'pinhan', 'ruby', 'weiren', 'zijun'];
+
+function loadVaultState() {
+  try {
+    var url = localStorage.getItem('kansai2027_gas_url');
+    if (url) gasWebAppUrl = url;
+  } catch (e) {}
+  try {
+    var pub = localStorage.getItem('kansai2027_pub_expenses');
+    if (pub) publicExpenses = JSON.parse(pub) || [];
+  } catch (e) {}
+  try {
+    var priv = localStorage.getItem('kansai2027_priv_expenses');
+    if (priv) privateExpenses = JSON.parse(priv) || [];
+  } catch (e) {}
+}
+
+function saveVaultState() {
+  try { localStorage.setItem('kansai2027_pub_expenses', JSON.stringify(publicExpenses)); } catch (e) {}
+  try { localStorage.setItem('kansai2027_priv_expenses', JSON.stringify(privateExpenses)); } catch (e) {}
+}
+
+function switchVaultTab(tab) {
+  var isPub = (tab === 'public');
+  document.getElementById('vtab-btn-public').classList.toggle('active', isPub);
+  document.getElementById('vtab-btn-private').classList.toggle('active', !isPub);
+  document.getElementById('vault-panel-public').style.display = isPub ? 'block' : 'none';
+  document.getElementById('vault-panel-private').style.display = isPub ? 'none' : 'block';
+}
+
+function toggleGasConfig() {
+  var box = document.getElementById('gas-config-box');
+  box.style.display = (box.style.display === 'none') ? 'block' : 'none';
+  document.getElementById('gas-url-input').value = gasWebAppUrl;
+}
+
+function saveGasUrl() {
+  var val = document.getElementById('gas-url-input').value.trim();
+  gasWebAppUrl = val;
+  try { localStorage.setItem('kansai2027_gas_url', val); } catch (e) {}
+  document.getElementById('gas-config-box').style.display = 'none';
+  updateSyncStatusText();
+  if (val) {
+    syncPublicExpenses(true);
+  } else {
+    showToast('已清除雲端網址，改為純本機模式');
+  }
+}
+
+function updateSyncStatusText() {
+  var el = document.getElementById('vault-sync-status');
+  if (!el) return;
+  if (gasWebAppUrl) {
+    el.textContent = '🟢 已綁定 Google 雲端試算表同步';
+  } else {
+    el.textContent = '🟡 尚未設定雲端網址（目前暫存本機）';
+  }
+}
+
+function initVaultFormMembers() {
+  var payerSel = document.getElementById('pub-payer');
+  if (payerSel) {
+    payerSel.innerHTML = PARTY_MEMBERS.map(function(m) {
+      var sel = (m.id === currentPlayerId) ? ' selected' : '';
+      return '<option value="' + m.id + '"' + sel + '>' + m.name + ' 先墊付</option>';
+    }).join('');
+  }
+  renderSplitChips();
+}
+
+function renderSplitChips() {
+  var container = document.getElementById('pub-split-chips');
+  if (!container) return;
+  container.innerHTML = PARTY_MEMBERS.map(function(m) {
+    var isSel = selectedSplitIds.indexOf(m.id) !== -1;
+    return '<span class="split-chip' + (isSel ? ' selected' : '') + '" onclick="toggleSplitMember(\'' + m.id + '\')">' +
+      (isSel ? '✓ ' : '') + m.name +
+    '</span>';
+  }).join('');
+}
+
+function toggleSplitMember(id) {
+  var idx = selectedSplitIds.indexOf(id);
+  if (idx !== -1) {
+    if (selectedSplitIds.length <= 1) {
+      showToast('至少需要 1 位分攤成員！');
+      return;
+    }
+    selectedSplitIds.splice(idx, 1);
+  } else {
+    selectedSplitIds.push(id);
+  }
+  renderSplitChips();
+}
+
+function selectAllSplitMembers() {
+  selectedSplitIds = PARTY_MEMBERS.map(function(m) { return m.id; });
+  renderSplitChips();
+}
+
+function getMemberName(id) {
+  var m = PARTY_MEMBERS.filter(function(x) { return x.id === id; })[0];
+  return m ? m.name : id;
+}
+
+function toTwdAmount(amount, currency) {
+  if (currency === 'TWD') return amount;
+  return amount * (currentRate || 0.205);
+}
+
+function addPublicExpense() {
+  var title = document.getElementById('pub-title').value.trim();
+  var currency = document.getElementById('pub-currency').value;
+  var amount = parseFloat(document.getElementById('pub-amount').value);
+  var payer = document.getElementById('pub-payer').value;
+
+  if (!title) { showToast('請輸入公帳項目名稱！'); return; }
+  if (isNaN(amount) || amount <= 0) { showToast('請輸入正確金額！'); return; }
+
+  var item = {
+    id: 'pub_' + Date.now(),
+    title: title,
+    currency: currency,
+    amount: amount,
+    payer: payer,
+    splits: selectedSplitIds.slice(),
+    createdAt: new Date().toLocaleDateString('zh-TW', { month: '2-digit', day: '2-digit' })
+  };
+
+  publicExpenses.unshift(item);
+  saveVaultState();
+  renderPublicVault();
+
+  document.getElementById('pub-title').value = '';
+  document.getElementById('pub-amount').value = '';
+
+  if (gasWebAppUrl) {
+    pushPublicExpenseToCloud('add', item);
+  } else {
+    showToast('✅ 已新增公帳明細！');
+  }
+}
+
+function deletePublicExpense(id) {
+  var target = publicExpenses.filter(function(x) { return x.id === id; })[0];
+  publicExpenses = publicExpenses.filter(function(x) { return x.id !== id; });
+  saveVaultState();
+  renderPublicVault();
+  if (gasWebAppUrl && target) {
+    pushPublicExpenseToCloud('delete', target);
+  } else {
+    showToast('已刪除該筆公帳');
+  }
+}
+
+function pushPublicExpenseToCloud(action, item) {
+  var statusEl = document.getElementById('vault-sync-status');
+  statusEl.textContent = '⏳ 正在同步至 Google 雲端...';
+  fetch(gasWebAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ token: 'KANSAI2027_GUILD', action: action, item: item })
+  }).then(function() {
+    statusEl.textContent = '🟢 已同步寫入 Google 雲端試算表';
+    showToast('✅ 已同步至雲端公帳！');
+  }).catch(function() {
+    statusEl.textContent = '🟡 離線暫存本機（連線後點同步）';
+    showToast('目前無網路，已先暫存本機');
+  });
+}
+
+function syncPublicExpenses(manual) {
+  if (!gasWebAppUrl) {
+    if (manual) showToast('請先點「⚙️ 雲端設定」貼上 Apps Script 網址');
+    return;
+  }
+  var statusEl = document.getElementById('vault-sync-status');
+  statusEl.textContent = '⏳ 正在從 Google 雲端讀取最新公帳...';
+  fetch(gasWebAppUrl + '?token=KANSAI2027_GUILD')
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      if (data && Array.isArray(data.items)) {
+        publicExpenses = data.items;
+        saveVaultState();
+        renderPublicVault();
+        var nowStr = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
+        statusEl.textContent = '🟢 雲端同步完成 (' + nowStr + ')';
+        if (manual) showToast('🔄 公帳已與雲端同步！');
+      }
+    })
+    .catch(function() {
+      statusEl.textContent = '🟡 同步失敗（目前顯示本機快取）';
+      if (manual) showToast('無法連線雲端，請檢查網路或網址');
+    });
+}
+
+function renderPublicVault() {
+  var totalTwd = 0;
+  var netMap = {};
+  PARTY_MEMBERS.forEach(function(m) { netMap[m.id] = 0; });
+
+  publicExpenses.forEach(function(exp) {
+    var twdVal = toTwdAmount(exp.amount, exp.currency);
+    totalTwd += twdVal;
+    if (netMap.hasOwnProperty(exp.payer)) {
+      netMap[exp.payer] += twdVal;
+    }
+    var splits = (exp.splits && exp.splits.length > 0) ? exp.splits : PARTY_MEMBERS.map(function(m) { return m.id; });
+    var share = twdVal / splits.length;
+    splits.forEach(function(uid) {
+      if (netMap.hasOwnProperty(uid)) {
+        netMap[uid] -= share;
+      }
+    });
+  });
+
+  document.getElementById('pub-total-twd').textContent = 'NT$ ' + Math.round(totalTwd).toLocaleString();
+
+  var myId = currentPlayerId || 'junyan';
+  var myNet = Math.round(netMap[myId] || 0);
+  var myNetEl = document.getElementById('pub-my-net');
+  if (myNet > 0) {
+    myNetEl.textContent = '+NT$ ' + myNet.toLocaleString() + ' (應收)';
+    myNetEl.style.color = 'var(--accent-green)';
+  } else if (myNet < 0) {
+    myNetEl.textContent = '-NT$ ' + Math.abs(myNet).toLocaleString() + ' (應付)';
+    myNetEl.style.color = 'var(--accent-red)';
+  } else {
+    myNetEl.textContent = 'NT$ 0 (已結清)';
+    myNetEl.style.color = 'var(--text-main)';
+  }
+
+  // Render settlement per member
+  var settleContainer = document.getElementById('pub-settlement-list');
+  if (publicExpenses.length === 0) {
+    settleContainer.innerHTML = '<div style="font-size:13px; color:var(--text-muted);">尚無公帳紀錄，新增後將自動計算全員應收/應付金額。</div>';
+  } else {
+    settleContainer.innerHTML = PARTY_MEMBERS.map(function(m) {
+      var val = Math.round(netMap[m.id] || 0);
+      var statusStr = val > 0
+        ? '<span style="color:var(--accent-green); font-weight:bold;">應收回 +NT$ ' + val.toLocaleString() + '</span>'
+        : (val < 0
+          ? '<span style="color:var(--accent-red); font-weight:bold;">應支付 -NT$ ' + Math.abs(val).toLocaleString() + '</span>'
+          : '<span style="color:var(--text-muted);">NT$ 0</span>');
+      return '<div class="settlement-line"><span><strong>' + m.name + '</strong></span>' + statusStr + '</div>';
+    }).join('');
+  }
+
+  // Render expense list
+  var listEl = document.getElementById('pub-expense-list');
+  if (publicExpenses.length === 0) {
+    listEl.innerHTML = '<div style="text-align:center; padding:18px; color:var(--text-muted); background:var(--bg-card); border:2px dashed var(--border-dim);">目前還沒有任何公費紀錄喔！</div>';
+    return;
+  }
+
+  listEl.innerHTML = publicExpenses.map(function(exp) {
+    var sym = exp.currency === 'JPY' ? '¥' : 'NT$';
+    var twdEq = exp.currency === 'JPY' ? ' (≈ NT$ ' + Math.round(toTwdAmount(exp.amount, 'JPY')).toLocaleString() + ')' : '';
+    var splitNames = (exp.splits || []).map(getMemberName).join('、');
+    return '<div class="expense-card">' +
+      '<div style="flex:1; min-width:0;">' +
+        '<div style="font-size:16px; font-weight:bold; color:var(--text-main);">' + exp.title + '</div>' +
+        '<div style="font-size:14px; font-weight:bold; color:var(--accent-gold);">' + sym + ' ' + exp.amount.toLocaleString() + twdEq + '</div>' +
+        '<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">💳 <strong>' + getMemberName(exp.payer) + '</strong> 先墊付｜分攤：' + splitNames + '</div>' +
+      '</div>' +
+      '<button class="px-btn px-btn-sm" onclick="deletePublicExpense(\'' + exp.id + '\')" style="padding:3px 7px; font-size:12px;">刪</button>' +
+    '</div>';
+  }).join('');
+}
+
+function addPrivateExpense() {
+  var cat = document.getElementById('priv-cat').value;
+  var title = document.getElementById('priv-title').value.trim();
+  var currency = document.getElementById('priv-currency').value;
+  var amount = parseFloat(document.getElementById('priv-amount').value);
+
+  if (!title) { showToast('請輸入個人消費項目！'); return; }
+  if (isNaN(amount) || amount <= 0) { showToast('請輸入正確金額！'); return; }
+
+  privateExpenses.unshift({
+    id: 'priv_' + Date.now(),
+    cat: cat,
+    title: title,
+    currency: currency,
+    amount: amount,
+    date: new Date().toLocaleDateString('zh-TW', { month: '2-digit', day: '2-digit' })
+  });
+
+  saveVaultState();
+  renderPrivateVault();
+  document.getElementById('priv-title').value = '';
+  document.getElementById('priv-amount').value = '';
+  showToast('🔒 已記錄至本機個人私帳！');
+}
+
+function deletePrivateExpense(id) {
+  privateExpenses = privateExpenses.filter(function(x) { return x.id !== id; });
+  saveVaultState();
+  renderPrivateVault();
+  showToast('已刪除該筆私帳');
+}
+
+function renderPrivateVault() {
+  var totalJpy = 0;
+  var totalTwd = 0;
+  privateExpenses.forEach(function(exp) {
+    if (exp.currency === 'JPY') totalJpy += exp.amount;
+    totalTwd += toTwdAmount(exp.amount, exp.currency);
+  });
+
+  document.getElementById('priv-total-jpy').textContent = '¥ ' + Math.round(totalJpy).toLocaleString();
+  document.getElementById('priv-total-twd').textContent = 'NT$ ' + Math.round(totalTwd).toLocaleString();
+
+  var listEl = document.getElementById('priv-expense-list');
+  if (privateExpenses.length === 0) {
+    listEl.innerHTML = '<div style="text-align:center; padding:18px; color:var(--text-muted); background:var(--bg-card); border:2px dashed var(--border-dim);">尚無個人私帳紀錄（伴手禮、藥妝、扭蛋花費可記在這裡）</div>';
+    return;
+  }
+
+  listEl.innerHTML = privateExpenses.map(function(exp) {
+    var sym = exp.currency === 'JPY' ? '¥' : 'NT$';
+    var twdEq = exp.currency === 'JPY' ? ' (≈ NT$ ' + Math.round(toTwdAmount(exp.amount, 'JPY')).toLocaleString() + ')' : '';
+    return '<div class="expense-card">' +
+      '<div style="flex:1; min-width:0;">' +
+        '<div style="font-size:12px; color:var(--accent-gold); font-weight:bold;">' + exp.cat + ' • ' + (exp.date || '') + '</div>' +
+        '<div style="font-size:16px; font-weight:bold; color:var(--text-main);">' + exp.title + '</div>' +
+        '<div style="font-size:14px; font-weight:bold; color:var(--accent-blue);">' + sym + ' ' + exp.amount.toLocaleString() + twdEq + '</div>' +
+      '</div>' +
+      '<button class="px-btn px-btn-sm" onclick="deletePrivateExpense(\'' + exp.id + '\')" style="padding:3px 7px; font-size:12px;">刪</button>' +
+    '</div>';
+  }).join('');
+}
+
 (function init() {
   loadItemsState();
   renderPackingList();
@@ -2220,6 +3313,13 @@ function showToast(msg) {
   renderPhrases();
   loadCachedRate();
   fetchLiveRate(false);
+  loadDungeonState();
+  renderDungeonTower();
+  loadVaultState();
+  updateSyncStatusText();
+  initVaultFormMembers();
+  renderPublicVault();
+  renderPrivateVault();
   var savedId = loadSavedPlayerId();
   if (savedId) {
     selectPlayer(savedId);
