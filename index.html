@@ -1490,6 +1490,7 @@ var PARTY_MEMBERS = [
   {
     id: 'junyan',
     name: '俊諺',
+    lv: 30,
     role: '大阪首發騎士',
     group: 'osaka',
     groupLabel: '直飛大阪團',
@@ -1500,6 +1501,7 @@ var PARTY_MEMBERS = [
   {
     id: 'bojie',
     name: '柏傑',
+    lv: 30,
     role: '東京遠征遊俠',
     group: 'tokyo',
     groupLabel: '東京先行團',
@@ -1510,6 +1512,7 @@ var PARTY_MEMBERS = [
   {
     id: 'yunzhu',
     name: '韻筑',
+    lv: 30,
     role: '東京駐地法師',
     group: 'tokyo',
     groupLabel: '東京先行團',
@@ -1520,6 +1523,7 @@ var PARTY_MEMBERS = [
   {
     id: 'pinhan',
     name: '品翰',
+    lv: 27,
     role: '神戶港灣領航員',
     group: 'kobe',
     groupLabel: '神戶先行團',
@@ -1530,6 +1534,7 @@ var PARTY_MEMBERS = [
   {
     id: 'ruby',
     name: 'Ruby',
+    lv: 27,
     role: '神戶星光吟遊詩人',
     group: 'kobe',
     groupLabel: '神戶先行團',
@@ -1540,6 +1545,7 @@ var PARTY_MEMBERS = [
   {
     id: 'weiren',
     name: '韋任',
+    lv: 27,
     role: '大阪首發斥候',
     group: 'osaka',
     groupLabel: '直飛大阪團',
@@ -1550,6 +1556,7 @@ var PARTY_MEMBERS = [
   {
     id: 'zijun',
     name: '子濬',
+    lv: 27,
     role: '大阪首發戰士',
     group: 'osaka',
     groupLabel: '直飛大阪團',
@@ -2005,7 +2012,7 @@ function renderLobby(id) {
     '<div class="status-header">' +
       '<div class="status-avatar-box">' + AVATAR_SVG_MAP[member.id] + '</div>' +
       '<div class="status-info">' +
-        '<h2>' + member.name + ' <span class="lv-badge en-pixel">LV.27</span></h2>' +
+        '<h2>' + member.name + ' <span class="lv-badge en-pixel">LV.' + (member.lv || 27) + '</span></h2>' +
         '<div style="color: var(--accent-gold); font-weight: bold; font-size: 14px;">' + member.role + '（' + member.groupLabel + '）</div>' +
         '<div class="hp-mp-bars">' +
           '<div class="bar-row"><span style="color: var(--accent-green); width: 24px;">HP</span><div class="bar-track"><div class="bar-fill-hp"></div></div><span>100%</span></div>' +
